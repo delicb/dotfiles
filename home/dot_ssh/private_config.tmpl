@@ -1,4 +1,13 @@
 {{- if not .ephemeral -}}
+{{- if and .personal .secure_env (eq .hostname "zaphod") }}
+Host github.com
+  IdentityAgent none
+  IdentityFile ~/.ssh/github_remote
+  IdentitiesOnly yes
+  ControlPath ~/.ssh/github-remote-%C.sock
+
+Host *
+{{- end }}
 Include /Users/{{- .chezmoi.username -}}/.colima/ssh_config
 {{- if stat (joinPath "/Users" .chezmoi.username ".orbstack/ssh/config") -}}
 # setup orbstack ssh config, to access its linux machines via ssh

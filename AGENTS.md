@@ -145,6 +145,16 @@ On macOS, these come from Homebrew instead.
 | ripgrep | `dot_ripgreprc` | grep replacement |
 | lazygit/lazydocker | `private_Library/private_Application Support/` | Catppuccin theme |
 
+### SSH and Pi clipboard
+
+- The GitHub disk-key templates and SSH rule apply only to `.hostname == "zaphod"`.
+  Keep the personal, secure, and non-ephemeral guards. Zaphod always uses
+  `~/.ssh/github_remote` for GitHub; other hosts keep the 1Password agent.
+  Keys come from `Private/GitHubRemoteSSHKey`; the private file uses mode `0600`.
+- Rex shells set `PI_CLIPBOARD_OSC52=1` in `dot_config/fish/conf.d/50-dev.fish.tmpl`.
+  Pi then requests terminal clipboard forwarding without SSH markers.
+  Restart Pi after environment changes.
+
 ## How to Make Changes
 
 ### Adding a new package

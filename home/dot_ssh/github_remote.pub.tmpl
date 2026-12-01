@@ -1,0 +1,3 @@
+{{- if and .personal .secure_env (not .ephemeral) (eq .hostname "zaphod") -}}
+{{ onepasswordRead "op://Private/GitHubRemoteSSHKey/public key" }}
+{{ end -}}
