@@ -45,7 +45,7 @@ function mouseHighlight()
 end
 hs.hotkey.bind({"cmd", "alt", "shift"}, "D", mouseHighlight)
 
-local ghosttyBundleID = "com.mitchellh.ghostty"
+local ghosttyBundleID = "com.superlogical.rex"
 local pendingGhosttyTimer
 
 local function placeGhostty(win, screen)
@@ -80,7 +80,7 @@ hs.hotkey.bind({"alt"}, "`", function()
 	if not screen then return end
 
 	if not hs.application.launchOrFocusByBundleID(ghosttyBundleID) then
-		hs.alert.show("Could not open Ghostty")
+		hs.alert.show("Could not open Rex")
 		return
 	end
 
@@ -104,7 +104,7 @@ hs.hotkey.bind({"alt"}, "`", function()
 			pendingGhosttyTimer:stop()
 			pendingGhosttyTimer = nil
 			if not placed then
-				hs.alert.show("Ghostty did not open a window")
+				hs.alert.show("Rex did not open a window")
 			end
 		end
 	end)
