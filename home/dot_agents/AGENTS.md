@@ -60,14 +60,6 @@ or commit messages.
 When running inside T3 Code, read `~/.agents/T3.md` before taking action.
 Otherwise, do not load that file.
 
-## Hunkpad
-
-- Use Hunkpad when requested or when handling existing Hunkpad feedback.
-- Outside T3, continue using Hunkpad for code reviews.
-- In terminal sessions, use `terminal-browser open <url> --split right`.
-- After using `terminal-browser action`, run `terminal-browser action done`.
-- Use the Hunkpad review flow when the user asks you to read or address Hunkpad feedback.
-
 ## Coding comments
 
 - Keep comments to the minimum
@@ -79,10 +71,8 @@ Otherwise, do not load that file.
 
 - Reviews are read-only unless I explicitly request changes.
 - Use existing checkouts and `git show` or `git diff` for the requested revisions.
-- Do not create or join worktrees, call `worktree_prepare`, switch revisions, or install dependencies for read-only reviews.
 - Apply these limits to review subagents. Use the existing checkout without creating an isolated worktree.
 - In harnesses that expose `spawn.worktree`, set it to `false`.
-- If Hunkpad or verification requires repository writes, ask before proceeding.
 - Format every finding as a review comment, followed by the exact `path/to/file:line` reference where the comment belongs. Do not use a clickable Markdown link.
 - Only attach comments to added or modified lines in the reviewed diff. Unchanged context lines are not valid locations.
 - If a finding cannot be referenced to a changed line, do not include it as a review comment.
@@ -94,7 +84,6 @@ Otherwise, do not load that file.
 - Never force push on master or main branches.
 - If you need to force push, always use `--force-with-lease` flag and abort and report if it fails.
 - By default, do not amend commit and force push. Do that only if specifically instructed and by default create new commit and do a regular push.
-- By default, do not automatically commit your changes. Let me review and I'll tell you explicitly when to commit.
 - Never override my git config when committing. In particular, do not pass `-c commit.gpgsign=false` (or any other `-c` flags) to `git commit` to work around a possible signing prompt. Use plain `git commit` and let my configured signing policy run. If a prompt actually blocks, surface it and ask me how to proceed.
 - Never add Claude session links or any other attribution lines to commit messages or PR descriptions.
 
