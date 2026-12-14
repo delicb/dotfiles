@@ -8,7 +8,7 @@
 {{-   $hostname = output "scutil" "--get" "LocalHostName" | trim -}}
 {{- end -}}
 {{- $_personalHostnames := list "mentat" "zaphod" -}}
-{{- $_includeLinearHostnames := list "mentat" "zaphod" -}}
+{{- $_includeLinearHostnames := list "mentat" -}}
 {{- $personal := (has $hostname $_personalHostnames) -}}
 {{- $include_Linear := (has $hostname $_includeLinearHostnames) -}}
 {{- $email := "" -}} {{/* email used to configure git with */}}

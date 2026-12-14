@@ -64,8 +64,8 @@ Templates use Go `text/template` syntax. Data comes from three sources:
    |---|---|---|
    | `ephemeral` | bool | `true` for containers, codespaces, vagrant. Skips most config. |
    | `secure_env` | bool | Whether secrets (1Password) are available |
-   | `personal` | bool | `true` on personal machine (hostname `mentat`) |
-   | `include_Linear` | bool | `true` on Linear machine (no hostname mapped yet) |
+   | `personal` | bool | `true` on `mentat` and `zaphod` |
+   | `include_Linear` | bool | `true` on `mentat`; `false` on `zaphod` |
    | `git_author_name` | string | Name for git commits |
    | `git_author_email` | string | Email for git commits |
 
@@ -116,7 +116,7 @@ On macOS, these come from Homebrew instead.
 - `system/activate-brew` - activates Homebrew in current shell
 - `system/brew-bundle` - generates and runs a Brewfile from packages.yaml data
 - `system/uv-tool-install` - installs uv tools from packages.yaml
-- `finicky/common`, `finicky/personal`, `finicky/work` - browser routing rules
+- `finicky/common`, `finicky/browsers`, `finicky/personal`, `finicky/linear` - browser profiles and URL routing
 - `lazytools/theme` - shared Catppuccin theme for lazygit/lazydocker
 
 ## Key Tools and Their Config Locations
@@ -132,7 +132,7 @@ On macOS, these come from Homebrew instead.
 | Mise | `dot_config/mise/` | Runtime version manager (node, go, python, uv, etc.) |
 | Hammerspoon | `dot_hammerspoon/` | macOS automation (terminal toggle via Alt+backtick, mouse highlight) |
 | Karabiner | `dot_config/private_karabiner/` | Keyboard remapping (macOS) |
-| Finicky | `dot_finicky.js.tmpl` | URL routing to different browsers (personal vs CA) |
+| Finicky | `dot_finicky.ts.tmpl` | Helium by default, personal Linear links, optional work routing |
 | Zellij | `dot_config/zellij/` | Terminal multiplexer, Catppuccin Mocha theme |
 | Shared agent config | `dot_agents/` | `~/.agents/AGENTS.md` and `~/.agents/skills` |
 | Claude Code | `dot_claude/` | `CLAUDE.md` and skill symlinks to shared agent config |
@@ -144,6 +144,24 @@ On macOS, these come from Homebrew instead.
 | bat | `dot_config/bat/config` | cat replacement |
 | ripgrep | `dot_ripgreprc` | grep replacement |
 | lazygit/lazydocker | `private_Library/private_Application Support/` | Catppuccin theme |
+
+### Personal browser and development settings
+
+For non-ephemeral hosts, `dot_finicky.ts.tmpl` includes `finicky/common`, `finicky/browsers`, and `finicky/personal`.
+It includes `finicky/linear` and work handlers only when `include_Linear` is true.
+The top-level template owns the exported Finicky configuration.
+Helium's `Default` profile is the default browser.
+Personal `/n-sfw/` links on `linear.app` and `linear.review` open the Linear desktop app.
+Set `OPEN_LINEAR_IN_DESKTOP_APP` in `finicky/personal` to false to use Helium instead.
+Shift bypasses desktop routing. Option selects the work profile only when work settings are enabled.
+
+Mise includes pnpm, Bun, and Terraform in both configurations.
+OpenCode, Zapier CLI, Rust, and the work Node pin remain conditional on `include_Linear`.
+Personal Node uses `latest`.
+
+Changing `home/.chezmoi.toml.tmpl` changes initialization defaults, not existing live configuration.
+For an existing host, update its `include_Linear` data value after review.
+Do not apply changes from an agent session.
 
 ### SSH and Pi clipboard
 
@@ -241,6 +259,12 @@ For per-host config in templates, prefer the include flags (`{{ if .include_Line
 - **Homebrew** manages system packages on macOS; `.chezmoiexternal.toml` handles Linux binaries
 - Minimal comments in config files. If something needs explaining, it is probably the "why" not the "how"
 
+## Documentation
+
+- Keep `README.md` to a short project overview and setup instructions.
+- Do not add detailed configuration behavior, template conditions, per-host settings, or change summaries to `README.md`.
+- Keep necessary details beside the relevant configuration or in focused documentation.
+
 ## Safety Rules
 
 - **Never** commit secrets, tokens, or private keys. Secrets come from 1Password at template render time
@@ -260,6 +284,10 @@ chezmoi cat <target>  # render a template and print to stdout
 chezmoi data          # show all template data
 chezmoi doctor        # health check
 ```
+
+Run the Finicky and Mise regression checks with `node --test scripts/test_personal_config.mjs`.
+They require chezmoi and Node with TypeScript stripping support.
+They render templates and evaluate routing without opening applications or applying changes.
 
 ## Git
 
