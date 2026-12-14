@@ -76,3 +76,6 @@ const BROWSER_PROFILES: Record<ActiveBrowser, BrowserProfileSet> = {
         linear: LINEAR_HELIUM,
     },
 };
+
+const ACTIVE_BROWSER: ActiveBrowser = "helium";
+const BROWSER: BrowserProfileSet = BROWSER_PROFILES[ACTIVE_BROWSER];

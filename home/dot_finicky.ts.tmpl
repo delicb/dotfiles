@@ -1,13 +1,51 @@
 {{- if not .ephemeral -}}
 
 {{ template "finicky/common" }}
-
-{{ if and .personal (not .include_Linear) -}}
-{{ template "finicky/personal" }}
-{{ end -}}
-{{- if .include_Linear -}}
 {{ template "finicky/browsers" }}
+{{ template "finicky/personal" }}
+{{ if .include_Linear -}}
 {{ template "finicky/linear" }}
-{{ end -}}
+{{ end }}
+
+export default {
+    defaultBrowser: BROWSER.personal,
+
+    options: {
+        logRequests: false,
+    },
+
+    rewrite: [
+        {
+            match: NON_LOCAL_HTTP_URL,
+            url: ENFORCE_HTTPS,
+        },
+        {
+            match: ALL_URLS,
+            url: stripTrackingParams,
+        },
+    ],
+
+    handlers: [
+        routeToPersonal(SHIFT_HELD),
+{{- if .include_Linear }}
+        routeToLinear(OPTION_HELD),
+        routeToLinear(LINEAR_LOCALHOST),
+{{- end }}
+        {
+            match: SHOULD_OPEN_PERSONAL_LINEAR_DESKTOP_APP,
+            browser: LINEAR_DESKTOP_APP,
+        },
+        routeToPersonal(PERSONAL_LINEAR_URL),
+{{- if .include_Linear }}
+        {
+            match: SHOULD_OPEN_WORK_LINEAR_DESKTOP_APP,
+            browser: LINEAR_DESKTOP_APP,
+        },
+        routeToLinear(LINEAR_URL),
+        routeToLinear(LINEAR_DOMAIN_URL),
+{{- end }}
+        routeToPersonal(SOCIAL_NETWORK_URL),
+    ],
+} satisfies FinickyConfig;
 
 {{ end -}}
