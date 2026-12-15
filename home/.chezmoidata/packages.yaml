@@ -35,7 +35,7 @@ packages:
       - jq
       - less
       - libffi
-      - mdcat
+      - mddog
       - mise
       - mkcert
       - neovim

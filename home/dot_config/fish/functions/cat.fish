@@ -1,4 +1,4 @@
-function cat --wraps=bat --description "Replaces cat with bat, except for markdown, where it uses mdcat"
+function cat --wraps=bat --description "Replaces cat with bat, except for markdown, where it uses mddog"
 	set -l flags
 	set -l params
 	for f in $argv
@@ -8,8 +8,8 @@ function cat --wraps=bat --description "Replaces cat with bat, except for markdo
 			set -a params $f
 		end
 	end
-	if string match --quiet '*.md' $params && command --query mdcat
-		mdcat $flags $params
+	if string match --quiet '*.md' $params && command --query mdd
+		mdd $flags $params
 		return
 	end
 	if command --query bat
